@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4Move — Expériences de Conduite sur Glace Sur-Mesure | Arvidsjaur, Laponie Suédoise</title>
+    <meta name="description"
+        content="4Move propose des expériences de conduite sur glace d'exception sur les lacs gelés d'Arvidsjaur, en Laponie suédoise. Porsche. Précision. Performance. Réservez votre aventure automobile sur-mesure." />
+    <meta name="keywords"
+        content="conduite sur glace, Arvidsjaur, Laponie suédoise, expérience Porsche, conduite luxe, école de drift, circuit glace" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="4Move — La Science du Drift" />
+    <meta property="og:description"
+        content="Expériences de conduite sur glace d'exception sur les lacs gelés de Laponie suédoise." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/og-image.jpg" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TouristAttraction",
+        "name": "4Move Expérience Conduite sur Glace",
+        "description": "Expériences de conduite sur glace sur-mesure et haut de gamme sur les lacs gelés d'Arvidsjaur, en Laponie suédoise. Véhicules Porsche et encadrement professionnel.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Arvidsjaur",
+            "addressRegion": "Norrbotten",
+            "addressCountry": "SE"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 65.5906,
+            "longitude": 19.1767
+        },
+        "priceRange": "$$$$$",
+        "additionalType": "https://schema.org/SportsActivityLocation"
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+
+    <!-- App -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- ═══════════════════════════════════════════
+         CUSTOM CURSOR
+    ═══════════════════════════════════════════ -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════════════════
+         LOADER
+    ═══════════════════════════════════════════ -->
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader__inner">
+            <span class="loader__logo">4<span class="loader__logo-accent">M</span>OVE</span>
+            <div class="loader__bar">
+                <div class="loader__progress" id="loaderProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         GHOST NAVIGATION
+    ═══════════════════════════════════════════ -->
+    <header class="nav" id="nav" role="banner">
+        <a href="/" class="nav__logo" aria-label="4Move Accueil">
+            <span class="nav__logo-text">4<span class="nav__logo-accent">M</span></span>
+        </a>
+
+        <button class="nav__burger" id="navBurger" aria-label="Ouvrir le menu" aria-expanded="false">
+            <span class="nav__burger-line"></span>
+            <span class="nav__burger-line"></span>
+        </button>
+    </header>
+
+    <!-- Fullscreen Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+        <nav class="menu" role="navigation" aria-label="Navigation principale">
+            <div class="menu__links">
+                <a href="#laponie" class="menu__link" data-preview="1" aria-label="Aller à la section Laponie">
+                    <span class="menu__link-index">01</span>
+                    <span class="menu__link-text">Laponie</span>
+                </a>
+                <a href="#engineering" class="menu__link" data-preview="2" aria-label="Aller à la section Ingénierie">
+                    <span class="menu__link-index">02</span>
+                    <span class="menu__link-text">Ingénierie</span>
+                </a>
+                <a href="#academy" class="menu__link" data-preview="3" aria-label="Aller à la section Académie">
+                    <span class="menu__link-index">03</span>
+                    <span class="menu__link-text">Académie</span>
+                </a>
+                <a href="#contact" class="menu__link" data-preview="4" aria-label="Aller à la section Contact">
+                    <span class="menu__link-index">04</span>
+                    <span class="menu__link-text">Contact</span>
+                </a>
+            </div>
+
+            <div class="menu__preview">
+                <div class="menu__preview-image" id="menuPreviewImage">
+                    <img src="assets/laponie.jpg" alt="Aurores boréales sur paysage gelé"
+                        class="menu__preview-img active" data-preview="1" loading="lazy" />
+                    <img src="assets/gallery/vignette-GT4RS-1.jpg" alt="Détail ingénierie Porsche"
+                        class="menu__preview-img" data-preview="2" loading="lazy" />
+                    <img src="assets/gallery/web18.jpg" alt="Session académie de pilotage" class="menu__preview-img"
+                        data-preview="3" loading="lazy" />
+                    <img src="assets/contact.jpg" alt="Lac gelé d'Arvidsjaur" class="menu__preview-img" data-preview="4"
+                        loading="lazy" />
+                </div>
+            </div>
+
+            <div class="menu__footer">
+                <div class="menu__socials">
+                    <a href="https://www.instagram.com/4movexperience/" target="_blank" rel="noopener"
+                        aria-label="Instagram" class="menu__social-link">Instagram</a>
+                    <a href="https://www.linkedin.com/company/4move-consulting/" target="_blank" rel="noopener"
+                        aria-label="LinkedIn" class="menu__social-link">LinkedIn</a>
+                </div>
+                <div class="menu__clock">
+                    <span class="menu__clock-label">Arvidsjaur, Suède —</span>
+                    <span class="menu__clock-time" id="arvidsjaur-clock">00:00</span>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT
+    ═══════════════════════════════════════════ -->
+    <main>
+        <!-- HERO — Cinema Viewport -->
+        <section class="hero" id="hero" aria-label="Section héro">
+            <div class="hero__video-bg">
+                <video autoplay muted loop playsinline preload="metadata"
+                    poster="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1920&q=80" id="heroBgVideo">
+                    <source src="assets/main_video.mp4" type="video/mp4" />
+                </video>
+                <div class="hero__scrim"></div>
+            </div>
+
+
+            <div class="hero__content">
+                <div class="hero__title-wrap">
+                    <h1 class="hero__title">
+                        <span class="hero__title-line">La Science</span>
+                        <span class="hero__title-line">du <em>Drift</em></span>
+                    </h1>
+                </div>
+                <p class="hero__tagline">Expériences de conduite sur glace sur-mesure — Arvidsjaur, Laponie Suédoise</p>
+            </div>
+
+            <div class="hero__scroll-indicator" aria-hidden="true">
+                <span class="hero__scroll-text">Défiler</span>
+                <div class="hero__scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- SECTION — Laponie -->
+        <section class="section section--laponie" id="laponie" aria-label="Laponie - Le Territoire">
+            <div class="section__container">
+                <div class="section__eyebrow reveal-up">
+                    <span class="section__index">01</span>
+                    <span class="section__label">Le Territoire</span>
+                </div>
+                <h2 class="section__heading reveal-up">Laponie</h2>
+                <div class="section__grid">
+                    <div class="section__text reveal-up">
+                        <p class="section__paragraph">
+                            Au 65e parallèle Nord, là où l'hiver arctique sculpte des paysages d'une immobilité
+                            impossible, se trouve notre arène.
+                            Des lacs gelés s'étendant à perte de vue deviennent la toile d'une précision automobile —
+                            un théâtre de glace où la physique rencontre l'art.
+                        </p>
+                        <p class="section__paragraph">
+                            Les températures négatives d'Arvidsjaur forgent des conditions inégalées sur Terre.
+                            Ici, la glace n'est pas un obstacle — c'est le médium par lequel la maîtrise s'exprime.
+                        </p>
+                    </div>
+                    <div class="section__visual reveal-up">
+                        <div class="section__image-wrap">
+                            <img src="assets/laponie.jpg" alt="Paysage de lac gelé à Arvidsjaur, Laponie suédoise"
+                                loading="lazy" class="section__image" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION — Engineering -->
+        <section class="section section--engineering" id="engineering" aria-label="Ingénierie - Excellence Automobile">
+            <div class="section__container">
+                <div class="section__eyebrow reveal-up">
+                    <span class="section__index">02</span>
+                    <span class="section__label">Excellence Automobile</span>
+                </div>
+                <h2 class="section__heading reveal-up">Ingénierie</h2>
+                <div class="section__grid section__grid--reverse">
+                    <div class="section__visual reveal-up">
+                        <div class="section__image-wrap">
+                            <img src="assets/gallery/vignette-gt3.jpg"
+                                alt="Porsche sur circuit de glace, pneus cloutés visibles" loading="lazy"
+                                class="section__image" />
+                        </div>
+                    </div>
+                    <div class="section__text reveal-up">
+                        <p class="section__paragraph">
+                            Chaque véhicule de notre flotte est méticuleusement préparé — pneus cloutés calibrés
+                            au millimètre,
+                            suspensions réglées pour les exigences uniques de la glace. Nous collaborons exclusivement
+                            avec Porsche pour offrir des machines qui répondent à votre intention avec une précision
+                            chirurgicale.
+                        </p>
+                        <p class="section__paragraph">
+                            Ceci n'est pas une simulation. C'est la vraie physique du survirage propulsion à –25°C,
+                            où chaque input a des conséquences et chaque correction se mérite.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stats ribbon -->
+                <div class="stats reveal-up">
+                    <div class="stats__item">
+                        <span class="stats__value" data-count="25">0</span><span class="stats__unit">+</span>
+                        <span class="stats__label">Ans d'Expertise Glace</span>
+                    </div>
+                    <div class="stats__item">
+                        <span class="stats__value" data-count="12">0</span>
+                        <span class="stats__label">Circuits Exclusifs</span>
+                    </div>
+                    <div class="stats__item">
+                        <span class="stats__value" data-count="100">0</span><span class="stats__unit">%</span>
+                        <span class="stats__label">Flotte Porsche</span>
+                    </div>
+                    <div class="stats__item">
+                        <span class="stats__value" data-count="-25">0</span><span class="stats__unit">°C</span>
+                        <span class="stats__label">Conditions Optimales</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION — Academy -->
+        <section class="section section--academy" id="academy" aria-label="Académie - Expériences Sur-Mesure">
+            <div class="section__container">
+                <div class="section__eyebrow reveal-up">
+                    <span class="section__index">03</span>
+                    <span class="section__label">Expériences Sur-Mesure</span>
+                </div>
+                <h2 class="section__heading reveal-up">Académie</h2>
+
+                <div class="carousel" id="offeringsCarousel" aria-label="Parcourir les offres">
+                    <div class="carousel__track" id="carouselTrack">
+
+                        <div class="carousel__slide">
+                            <article class="offering" aria-label="Expérience Bronze">
+                                <div class="offering__icon">
+                                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="0.5" />
+                                        <path d="M16 32L32 16M32 16H20M32 16V28" stroke="currentColor"
+                                            stroke-width="1" />
+                                    </svg>
+                                </div>
+                                <h3 class="offering__title">Bronze</h3>
+                                <p class="offering__desc">Votre première immersion sur glace. Découvrez la dynamique
+                                    véhicule sur nos circuits signature avec coaching professionnel et véhicules
+                                    d'exception.</p>
+                                <span class="offering__tag">À partir de 4 900 €</span>
+                            </article>
+                        </div>
+
+                        <div class="carousel__slide">
+                            <article class="offering" aria-label="Expérience Silver">
+                                <div class="offering__icon">
+                                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="0.5" />
+                                        <path d="M24 12V36M12 24H36" stroke="currentColor" stroke-width="1" />
+                                    </svg>
+                                </div>
+                                <h3 class="offering__title">Silver</h3>
+                                <p class="offering__desc">Approfondissez votre technique avec un programme étendu.
+                                    Sessions avancées de dynamique véhicule, configurations de piste personnalisées et
+                                    déjeuner au lodge arctique.</p>
+                                <span class="offering__tag">À partir de 5 890 €</span>
+                            </article>
+                        </div>
+
+                        <div class="carousel__slide">
+                            <article class="offering" aria-label="Expérience Gold">
+                                <div class="offering__icon">
+                                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="0.5" />
+                                        <path d="M18 30L24 18L30 30" stroke="currentColor" stroke-width="1" />
+                                    </svg>
+                                </div>
+                                <h3 class="offering__title">Gold</h3>
+                                <p class="offering__desc">L'expérience premium. Coaching privé intensif, accès
+                                    illimité aux pistes, fleet élargi et soirées exclusives sous les aurores
+                                    boréales.</p>
+                                <span class="offering__tag">À partir de 9 750 €</span>
+                            </article>
+                        </div>
+
+                        <div class="carousel__slide">
+                            <article class="offering" aria-label="Expérience 100% Porsche">
+                                <div class="offering__icon">
+                                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="0.5" />
+                                        <path d="M14 34V20L24 14L34 20V34" stroke="currentColor" stroke-width="1" />
+                                        <path d="M20 34V26H28V34" stroke="currentColor" stroke-width="1" />
+                                    </svg>
+                                </div>
+                                <h3 class="offering__title">100% Porsche</h3>
+                                <p class="offering__desc">L'ultime. Fleet intégralement Porsche — GT3, GT4 RS,
+                                    Taycan Turbo. Circuits privatisés, briefings d'ingénierie et dîner de gala
+                                    arctique.</p>
+                                <span class="offering__tag">À partir de 10 850 €</span>
+                            </article>
+                        </div>
+
+                    </div>
+                    <div class="carousel__hint" aria-hidden="true">
+                        <span class="carousel__hint-text">Glisser pour explorer</span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION — Marquee -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee__track">
+                <span class="marquee__text">Précision · Performance · Porsche · </span>
+                <span class="marquee__text">Précision · Performance · Porsche · </span>
+                <span class="marquee__text">Précision · Performance · Porsche · </span>
+                <span class="marquee__text">Précision · Performance · Porsche · </span>
+            </div>
+        </div>
+
+        <!-- SECTION — Contact -->
+        <section class="section section--contact" id="contact" aria-label="Contact et réservation">
+            <div class="section__container">
+                <div class="section__eyebrow reveal-up">
+                    <span class="section__index">04</span>
+                    <span class="section__label">Commencez l'Aventure</span>
+                </div>
+                <h2 class="section__heading section__heading--contact reveal-up">Parlons-<em>en</em></h2>
+                <p class="section__paragraph section__paragraph--center reveal-up">
+                    Chaque expérience est sur-mesure. Contactez notre équipe conciergerie pour concevoir
+                    votre programme personnalisé sur les lacs gelés de Laponie suédoise.
+                </p>
+                <div class="contact-form-wrap reveal-up">
+                    <form class="contact-form" id="contactForm" aria-label="Formulaire de contact">
+                        <div class="contact-form__group">
+                            <label for="contactName" class="contact-form__label">Nom</label>
+                            <input type="text" id="contactName" name="from_name" class="contact-form__input" required
+                                autocomplete="name" placeholder="Votre nom" />
+                        </div>
+                        <div class="contact-form__group">
+                            <label for="contactEmail" class="contact-form__label">Email</label>
+                            <input type="email" id="contactEmail" name="reply_to" class="contact-form__input" required
+                                autocomplete="email" placeholder="votre@email.com" />
+                        </div>
+                        <div class="contact-form__group">
+                            <label for="contactMessage" class="contact-form__label">Message</label>
+                            <textarea id="contactMessage" name="message"
+                                class="contact-form__input contact-form__textarea" required rows="4"
+                                placeholder="Décrivez votre projet d'expérience..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--submit" id="contactSubmit"
+                            aria-label="Envoyer le message">
+                            <span class="btn__text">Envoyer</span>
+                            <span class="btn__arrow">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1" />
+                                </svg>
+                            </span>
+                        </button>
+                        <p class="contact-form__status" id="formStatus" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer__container">
+            <div class="footer__top">
+                <span class="footer__brand">4<span class="footer__brand-accent">M</span>OVE</span>
+                <div class="footer__links">
+                    <a href="#laponie" class="footer__link">Laponie</a>
+                    <a href="#engineering" class="footer__link">Ingénierie</a>
+                    <a href="#academy" class="footer__link">Académie</a>
+                    <a href="#contact" class="footer__link">Contact</a>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <span class="footer__copy">&copy; 2026 4Move. Tous droits réservés.</span>
+                <span class="footer__location">Arvidsjaur, Laponie Suédoise — 65.59°N</span>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
